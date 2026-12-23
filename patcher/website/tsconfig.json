@@ -1,0 +1,21 @@
+{
+  // Browser modules, compiled in place: app.js and i18n.js are committed because the
+  // front image copies them as they are.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "newLine": "lf",
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "outDir": ".",
+    "strict": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "files": ["app.ts", "i18n.ts"]
+}

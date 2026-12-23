@@ -87,9 +87,12 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: patcher/website/package-lock.json
-      - name: Website tests
+      - name: Website type check and tests
         working-directory: patcher/website
-        run: npm ci --no-audit --no-fund && npm test
+        run: npm ci --no-audit --no-fund && npm run typecheck && npm test
+      - name: Committed app.js and i18n.js match their TypeScript sources
+        working-directory: patcher/website
+        run: npm run build && git diff --exit-code -- .
       - name: Shell scripts
         run: shellcheck distribution/install.sh tools/*.sh
       - name: Kubernetes manifests
