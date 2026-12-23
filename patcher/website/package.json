@@ -4,9 +4,12 @@
   "type": "module",
   "scripts": {
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "test": "node --test tests/website.test.mjs"
   },
   "devDependencies": {
-    "jsdom": "26.1.0"
+    "jsdom": "26.1.0",
+    "typescript": "7.1.2"
   }
 }

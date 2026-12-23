@@ -10,7 +10,7 @@ the internet, and no signing keys in the public Pod.
 | File | Purpose |
 |---|---|
 | `front/Caddyfile` | TLS 1.2 and 1.3 (forward-secret AEAD suites only, post-quantum X25519MLKEM768 key exchange), HTTP/2 and HTTP/3, Let's Encrypt only, HSTS, a strict Content Security Policy with Trusted Types for the website, GET/HEAD only. Release bytes are served uncompressed with strong ETags and Range; immutable paths are cached for a year, files a promotion replaces are revalidated. Anything not matched is the website or 404. |
-| `front/Dockerfile` | Caddy 2.11.9 pinned by digest, with the website built in, running as uid 1000. |
+| `front/Dockerfile` | Caddy 2.11.9 pinned by digest, with the website built in, running as uid 1000. It copies the committed `website/*.js`, which `npm run build` in `website/` compiles from the `.ts` sources. |
 | `Dockerfile` | Publisher CLI for the jobs (`patcher-cli`). |
 | `k3s/namespace.yaml` | `universal-patcher`, Pod Security `restricted`. |
 | `k3s/storage.yaml` | Local volumes: `patcher-data` (everything published and everything waiting to be; 300 GiB estimate) and `patcher-caddy` (certificate state). Layout below. |
